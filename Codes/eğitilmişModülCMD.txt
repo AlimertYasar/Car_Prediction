@@ -1,0 +1,332 @@
+Microsoft Windows [Version 10.0.26200.7171]
+(c) Microsoft Corporation. Tüm hakları saklıdır.
+
+C:\Users\yasar>pip install xgboost statsmodels
+'pip' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\yasar>py -m pip install xgboost statsmodels
+Collecting xgboost
+  Downloading xgboost-3.1.2-py3-none-win_amd64.whl.metadata (2.1 kB)
+Requirement already satisfied: statsmodels in c:\users\yasar\anaconda3\lib\site-packages (0.14.2)
+Requirement already satisfied: numpy in c:\users\yasar\anaconda3\lib\site-packages (from xgboost) (1.26.4)
+Requirement already satisfied: scipy in c:\users\yasar\anaconda3\lib\site-packages (from xgboost) (1.13.1)
+Requirement already satisfied: pandas!=2.1.0,>=1.4 in c:\users\yasar\anaconda3\lib\site-packages (from statsmodels) (2.2.2)
+Requirement already satisfied: patsy>=0.5.6 in c:\users\yasar\anaconda3\lib\site-packages (from statsmodels) (0.5.6)
+Requirement already satisfied: packaging>=21.3 in c:\users\yasar\anaconda3\lib\site-packages (from statsmodels) (24.1)
+Requirement already satisfied: python-dateutil>=2.8.2 in c:\users\yasar\anaconda3\lib\site-packages (from pandas!=2.1.0,>=1.4->statsmodels) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in c:\users\yasar\anaconda3\lib\site-packages (from pandas!=2.1.0,>=1.4->statsmodels) (2024.1)
+Requirement already satisfied: tzdata>=2022.7 in c:\users\yasar\anaconda3\lib\site-packages (from pandas!=2.1.0,>=1.4->statsmodels) (2023.3)
+Requirement already satisfied: six in c:\users\yasar\anaconda3\lib\site-packages (from patsy>=0.5.6->statsmodels) (1.16.0)
+Downloading xgboost-3.1.2-py3-none-win_amd64.whl (72.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.0/72.0 MB 1.8 MB/s eta 0:00:00
+Installing collected packages: xgboost
+Successfully installed xgboost-3.1.2
+
+C:\Users\yasar>python full_analysis.py
+C:\Users\yasar\anaconda3\python.exe: can't open file 'C:\\Users\\yasar\\full_analysis.py': [Errno 2] No such file or directory
+
+C:\Users\yasar>cd C:\Users\yasar\OneDrive\Masaüstü\predictionapp
+
+C:\Users\yasar\OneDrive\Masaüstü\predictionapp>python full_analysis.py
+Çalışma klasörü: C:\Users\yasar\OneDrive\Masaüstü\predictionapp
+Veri boyutu (ham): (85313, 10)
+tax kolonu mevcut, numerik özelliklere dahil edilecek.
+
+=== İlk 5 satır ===
+  model  year  price transmission  mileage fuelType    tax   mpg  engineSize brand
+0    A1  2017  12500       Manual    15735   Petrol  150.0  55.4         1.4  audi
+1    A6  2016  16500    Automatic    36203   Diesel   20.0  64.2         2.0  audi
+2    A1  2016  11000       Manual    29946   Petrol   30.0  55.4         1.4  audi
+3    A4  2017  16800    Automatic    25952   Diesel  145.0  67.3         2.0  audi
+4    A3  2019  17300       Manual     1998   Petrol  145.0  49.6         1.0  audi
+
+=== Sütun tipleri ===
+model            object
+year              int64
+price             int64
+transmission     object
+mileage           int64
+fuelType         object
+tax             float64
+mpg             float64
+engineSize      float64
+brand            object
+dtype: object
+[OUTLIER] price: 3237 satır temizlendi (kalan: 82076)
+[OUTLIER] mileage: 3227 satır temizlendi (kalan: 78849)
+Outlier sonrası veri boyutu: (78849, 10)
+
+=== Korelasyon Matrisi (numerik kolonlar) ===
+                year   mileage       tax       mpg  engineSize     price
+year        1.000000 -0.732493  0.309725 -0.183594   -0.081367  0.544410
+mileage    -0.732493  1.000000 -0.294276  0.232494    0.160385 -0.445702
+tax         0.309725 -0.294276  1.000000 -0.467846    0.279766  0.397240
+mpg        -0.183594  0.232494 -0.467846  1.000000   -0.212343 -0.351472
+engineSize -0.081367  0.160385  0.279766 -0.212343    1.000000  0.585464
+price       0.544410 -0.445702  0.397240 -0.351472    0.585464  1.000000
+
+=== VIF (Multicollinearity Analizi) ===
+year: VIF = 47.77
+mileage: VIF = 3.14
+tax: VIF = 7.01
+mpg: VIF = 23.06
+engineSize: VIF = 13.47
+
+Kategorik kolonlar: ['model', 'transmission', 'fuelType', 'brand']
+Numerik kolonlar  : ['year', 'mileage', 'tax', 'mpg', 'engineSize']
+
+### Linear Regression eğitiliyor...
+
+=== Linear Regression ===
+MAE  : 1980.71
+RMSE : 2664.07
+R²   : 0.8694
+CV MAE (k=5): mean=1994.27, std=14.49
+
+### RandomForest eğitiliyor...
+
+=== RandomForest ===
+MAE  : 1393.63
+RMSE : 1947.52
+R²   : 0.9302
+CV MAE (k=5): mean=1388.40, std=8.78
+
+=== RandomForest Feature Importance (Top 15) ===
+transmission_Manual            -> 0.3543
+year                           -> 0.2944
+engineSize                     -> 0.1952
+mpg                            -> 0.0398
+mileage                        -> 0.0251
+tax                            -> 0.0094
+model_ Yaris                   -> 0.0086
+brand_audi                     -> 0.0059
+model_ GLC Class               -> 0.0053
+brand_mercedes                 -> 0.0043
+model_ Octavia                 -> 0.0026
+brand_ford                     -> 0.0026
+brand_volkswagen               -> 0.0026
+model_ Aygo                    -> 0.0025
+model_ Q3                      -> 0.0023
+
+### XGBoost eğitiliyor...
+
+=== XGBoost ===
+MAE  : 1354.32
+RMSE : 1841.81
+R²   : 0.9376
+CV MAE (k=5): mean=1360.89, std=7.99
+
+=== XGBoost Feature Importance (Top 15) ===
+transmission_Manual            -> 0.1826
+engineSize                     -> 0.0637
+fuelType_Petrol                -> 0.0546
+year                           -> 0.0371
+model_ SLK                     -> 0.0293
+model_ Yaris                   -> 0.0276
+brand_mercedes                 -> 0.0273
+brand_ford                     -> 0.0194
+brand_audi                     -> 0.0175
+transmission_Semi-Auto         -> 0.0166
+model_ Octavia                 -> 0.0152
+brand_volkswagen               -> 0.0145
+model_ GLC Class               -> 0.0140
+brand_toyota                   -> 0.0131
+brand_hyundai                  -> 0.0117
+
+=== MODEL KARŞILAŞTIRMA (MAE) ===
+Linear       -> Test MAE: 1980.71, CV MAE: 1994.27
+RandomForest -> Test MAE: 1393.63, CV MAE: 1388.40
+XGBoost      -> Test MAE: 1354.32, CV MAE: 1360.89
+
+En iyi model: XGBoost
+
+=== Marka bazlı depreciation grafikleri oluşturuluyor... ===
+  Kaydedildi: depreciation_plots\depreciation_audi.png
+  Kaydedildi: depreciation_plots\depreciation_bmw.png
+  Kaydedildi: depreciation_plots\depreciation_ford.png
+  Kaydedildi: depreciation_plots\depreciation_hyundai.png
+  Kaydedildi: depreciation_plots\depreciation_mercedes.png
+  Kaydedildi: depreciation_plots\depreciation_skoda.png
+  Kaydedildi: depreciation_plots\depreciation_toyota.png
+  Kaydedildi: depreciation_plots\depreciation_volkswagen.png
+
+En iyi model kaydedildi: C:\Users\yasar\OneDrive\Masaüstü\predictionapp\car_price_model.pkl
+
+C:\Users\yasar\OneDrive\Masaüstü\predictionapp>py prediction_app.py
+ * Serving Flask app 'prediction_app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 127-411-230
+127.0.0.1 - - [24/Nov/2025 20:34:14] "GET / HTTP/1.1" 200 -
+ * Detected change in 'C:\\Users\\yasar\\OneDrive\\Masaüstü\\predictionapp\\prediction_app.py', reloading
+ * Detected change in 'C:\\Users\\yasar\\OneDrive\\Masaüstü\\predictionapp\\prediction_app.py', reloading
+ * Detected change in 'C:\\Users\\yasar\\OneDrive\\Masaüstü\\predictionapp\\prediction_app.py', reloading
+ * Detected change in 'C:\\Users\\yasar\\OneDrive\\Masaüstü\\predictionapp\\prediction_app.py', reloading
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 127-411-230
+forrtl: error (200): program aborting due to control-C event
+Image              PC                Routine            Linef  orrtl: error (200): program aborting due to control-C event
+Image              P     C                Routine            Line        Source
+libifcoremd.dll    00007FF9A7D7DF54  Unknown               Unknown  Unknown
+KERNELBASE.dll     00007FFA42F8C24D  Unknown               Unknown  Unknown
+KER Source     NEL32.D
+libifcoremd.dll    0000LL       00007FFA442CE8D7  Unknown               Unknown7FF9A7D7  Unknown
+ntdll.dll          0DF54  Un0007FFA45C0C53C  Unknown               Unknown  Unknown
+known               Unknown  Unknown
+KERNELBASE.dll     00007FFA42F8C24D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA442CE8D7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFA45C0C53C  Unknown               Unknown  Unknown
+
+C:\Users\yasar\OneDrive\Masaüstü\predictionapp>py prediction_app.py
+ * Serving Flask app 'prediction_app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 127-411-230
+127.0.0.1 - - [24/Nov/2025 20:38:23] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [24/Nov/2025 20:38:54] "POST / HTTP/1.1" 200 -
+ * Detected change in 'C:\\Users\\yasar\\OneDrive\\Masaüstü\\predictionapp\\full_analysis.py', reloading
+ * Detected change in 'C:\\Users\\yasar\\OneDrive\\Masaüstü\\predictionapp\\full_analysis.py', reloading
+ * Detected change in 'C:\\Users\\yasar\\OneDrive\\Masaüstü\\predictionapp\\full_analysis.py', reloading
+ * Detected change in 'C:\\Users\\yasar\\OneDrive\\Masaüstü\\predictionapp\\full_analysis.py', reloading
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 127-411-230
+ * Detected change in 'C:\\Users\\yasar\\OneDrive\\Masaüstü\\predictionapp\\prediction_app.py', reloading
+ * Detected change in 'C:\\Users\\yasar\\OneDrive\\Masaüstü\\predictionapp\\prediction_app.py', reloading
+ * Detected change in 'C:\\Users\\yasar\\OneDrive\\Masaüstü\\predictionapp\\prediction_app.py', reloading
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 127-411-230
+ * Detected change in 'C:\\Users\\yasar\\OneDrive\\Masaüstü\\predictionapp\\full_analysis.py', reloading
+saüstü\\predictionapp\\full_analysis.py', reloading
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 127-411-230
+forrtl: error (200): program aborting due to control-C event
+Image              PC                Routine            Line        Source
+libifcoremd.dll    00007FF9AF4CDF54  Unknown               Unknown  Unknown
+KERNELBASE.dll     00007FFA42F8C24D  Unknown       forrtl: error (200): program aborting du        Unknowne to contr  Unknown
+KERNEL32.DLL       00007FFA442CE8D7  Unknown         ol-C event
+Image              PC                Routine            Line        Source
+libifcoremd.dll    00007 FF9AF4CDF54  Unknown               Unknown   Unknown
+KERNELBASE.dll     00007FFA42F8C24D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFA442CE8D7  Unknown            Unknown  Unknown
+ntdll.dll          00007FFA45C0       Unknown  Unknown
+ntdC53C  Unknown               Unknown  Unknown
+ll.dll          00007FFA45C0C53C  Unknown               Unknown  Unknown
+
+C:\Users\yasar\OneDrive\Masaüstü\predictionapp>python full_analysis.py
+Çalışma klasörü: C:\Users\yasar\OneDrive\Masaüstü\predictionapp
+Veri boyutu (ham): (85313, 10)
+TAX kolonu tamamen kaldırıldı.
+
+=== İlk 5 satır ===
+  model  year  price transmission  mileage fuelType   mpg  engineSize brand
+0    A1  2017  12500       Manual    15735   Petrol  55.4         1.4  audi
+1    A6  2016  16500    Automatic    36203   Diesel  64.2         2.0  audi
+2    A1  2016  11000       Manual    29946   Petrol  55.4         1.4  audi
+3    A4  2017  16800    Automatic    25952   Diesel  67.3         2.0  audi
+4    A3  2019  17300       Manual     1998   Petrol  49.6         1.0  audi
+[OUTLIER] price: 3237 satır temizlendi (kalan: 82076)
+[OUTLIER] mileage: 3227 satır temizlendi (kalan: 78849)
+
+=== Korelasyon Matrisi ===
+                year   mileage       mpg  engineSize     price
+year        1.000000 -0.732493 -0.183594   -0.081367  0.544410
+mileage    -0.732493  1.000000  0.232494    0.160385 -0.445702
+mpg        -0.183594  0.232494  1.000000   -0.212343 -0.351472
+engineSize -0.081367  0.160385 -0.212343    1.000000  0.585464
+price       0.544410 -0.445702 -0.351472    0.585464  1.000000
+
+=== VIF (Multicollinearity Analizi) ===
+year: VIF = 35.20
+mileage: VIF = 2.90
+mpg: VIF = 19.81
+engineSize: VIF = 12.50
+
+### Linear Regression eğitiliyor...
+
+=== Linear Regression ===
+MAE  : 1984.39
+RMSE : 2666.33
+R²   : 0.8692
+CV MAE (k=5): mean=1997.63, std=14.01
+
+### RandomForest eğitiliyor...
+
+=== RandomForest ===
+MAE  : 1394.43
+RMSE : 1947.99
+R²   : 0.9302
+CV MAE (k=5): mean=1391.54, std=7.02
+
+=== RandomForest Feature Importance (Top 15) ===
+transmission_Manual            -> 0.3541
+year                           -> 0.2962
+engineSize                     -> 0.1951
+mpg                            -> 0.0447
+mileage                        -> 0.0268
+model_ Yaris                   -> 0.0085
+brand_audi                     -> 0.0064
+brand_mercedes                 -> 0.0049
+model_ GLC Class               -> 0.0046
+brand_volkswagen               -> 0.0027
+model_ Octavia                 -> 0.0026
+brand_ford                     -> 0.0025
+model_ Aygo                    -> 0.0025
+model_ C Class                 -> 0.0024
+model_ Q3                      -> 0.0023
+
+### XGBoost eğitiliyor...
+
+=== XGBoost ===
+MAE  : 1360.16
+RMSE : 1848.51
+R²   : 0.9371
+CV MAE (k=5): mean=1368.13, std=7.07
+
+=== XGBoost Feature Importance (Top 15) ===
+transmission_Manual            -> 0.2495
+engineSize                     -> 0.0673
+model_ EcoSport                -> 0.0392
+year                           -> 0.0370
+model_ Yaris                   -> 0.0273
+brand_mercedes                 -> 0.0230
+brand_volkswagen               -> 0.0180
+brand_ford                     -> 0.0177
+brand_audi                     -> 0.0166
+model_ GLC Class               -> 0.0162
+brand_toyota                   -> 0.0143
+fuelType_Petrol                -> 0.0130
+model_ Focus                   -> 0.0129
+model_ Octavia                 -> 0.0129
+brand_hyundai                  -> 0.0119
+
+=== MODEL KARŞILAŞTIRMA (MAE) ===
+Linear       → 1984.39 (CV=1997.63)
+RandomForest → 1394.43 (CV=1391.54)
+XGBoost      → 1360.16 (CV=1368.13)
+
+=== Marka bazlı depreciation grafikleri oluşturuluyor... ===
+  Kaydedildi: depreciation_plots\depreciation_audi.png
+  Kaydedildi: depreciation_plots\depreciation_bmw.png
+  Kaydedildi: depreciation_plots\depreciation_ford.png
+  Kaydedildi: depreciation_plots\depreciation_hyundai.png
+  Kaydedildi: depreciation_plots\depreciation_mercedes.png
+  Kaydedildi: depreciation_plots\depreciation_skoda.png
+  Kaydedildi: depreciation_plots\depreciation_toyota.png
+  Kaydedildi: depreciation_plots\depreciation_volkswagen.png
+
+En iyi model kaydedildi → C:\Users\yasar\OneDrive\Masaüstü\predictionapp\car_price_model.pkl
+
+C:\Users\yasar\OneDrive\Masaüstü\predictionapp>
